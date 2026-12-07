@@ -10,7 +10,7 @@ Polices hébergées dans `public/fonts/` (EB Garamond, Inter) : aucun appel à G
 Tout le site publié est dans `public/`.
 1. `index.html` : **Accueil** : vidéo d'ouverture, présentation, atouts, 3 logements, offre −15 %, avis, Vieux-Habitants, contact.
 2. `logements.html` : **Logements et tarifs** : page à onglets (Rez-de-jardin `#logement-1`, Étage `#logement-2`, Villa complète `#maison`, Tarifs et disponibilités `#tarifs`). Chaque onglet : galerie défilante (clic = photo en grand), description, équipements, bouton vers le formulaire.
-3. `activites.html` : **Autour de Vieux-Habitants** : 3 plages (photos à fournir), idées de sorties, infos pratiques (courses, santé, trajets) et numéros d'urgence. Repris du livret **sans aucune adresse ni nom de praticien**.
+3. `activites.html` : **Autour de Vieux-Habitants** : 3 plages (photos à fournir), idées de sorties, carnet d'adresses pratiques (courses, boulangeries, santé, sécurité, transports : adresses publiques, horaires, téléphones, temps de trajet, repris du livret avec l'accord de la cliente) et numéros d'urgence. Seule l'adresse de la villa reste privée.
 4. `contact.html` : **Contact** : formulaire de demande de réservation (logement pré-sélectionné via `?logement=rdc|etage|villa`, dates, voyageurs, calcul des nuits), bouton « Envoyer par WhatsApp » qui pré-remplit le message, coordonnées et réseaux.
 - Pages légales : `mentions-legales.html`, `confidentialite.html`, `cgv.html` (conditions de location). *À faire.*
 

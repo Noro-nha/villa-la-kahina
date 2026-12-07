@@ -386,3 +386,21 @@ figure img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--
   .form-actions .btn { flex: 1 1 100%; }
 }
 .consent input[aria-invalid=true] { outline: 2px solid #b4483a; outline-offset: 2px; }
+
+/* Carnet d'adresses */
+.directory { columns: 2; column-gap: 28px; }
+.directory > * { break-inside: avoid; margin-bottom: 28px; }
+.dir-card { background: var(--blanc); border-radius: var(--radius); padding: 26px 28px 10px; }
+.dir-card h3 { font-size: 26px; margin-bottom: 6px; }
+.addr-list { list-style: none; padding: 0; margin: 0; }
+.addr { padding: 14px 0; border-top: 1px solid rgba(31, 60, 69, .12); font-size: 14px; color: var(--brun-soft); }
+.addr p { margin: 2px 0 0; }
+.addr-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.addr h4 { margin: 0; font: 500 16px/1.35 var(--sans); color: var(--brun); }
+.addr b { font: 500 20px/1 var(--serif); color: var(--terre); white-space: nowrap; }
+.addr .hours { color: var(--brun); }
+.addr a { color: var(--terre); font-weight: 500; text-underline-offset: 3px; white-space: nowrap; }
+.emergency p { font-size: 14px; margin: 16px 0 0; opacity: .85; }
+@media (max-width: 860px) { .directory { columns: 1; } }
+@media (max-width: 520px) { .sos { grid-template-columns: minmax(0, 1fr); } }
+.directory + .note { margin-top: 0; }
