@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact et réservation · Villa La Kahina</title>
+<meta name="claude:search" content="Maquette de la page Contact du site Villa La Kahina : formulaire de demande de réservation avec dates, voyageurs et coordonnées, envoi possible par WhatsApp. Style site de gîte, tons or et bleu mer.">
+<meta name="description" content="Demandez vos dates à la Villa La Kahina, Vieux-Habitants (Guadeloupe) : formulaire de réservation en direct, WhatsApp, téléphone et e-mail. Réponse sous 24 à 48 h.">
+<link rel="canonical" href="https://villalakahina.fr/contact">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Villa La Kahina">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Villa La Kahina · Vieux-Habitants, Guadeloupe">
+<meta property="og:description" content="Location de vacances classée 3 étoiles, vue mer et montagnes, sur la Côte-sous-le-Vent. Réservation en direct.">
+<link rel="preload" href="fonts/eb-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/logo-or.png" type="image/png">
+<link rel="stylesheet" href="css/fonts.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body class="page">
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a href="index.html" class="brand" aria-label="Villa La Kahina, accueil">
+      <!-- Logo provisoire détouré depuis un JPEG basse définition : à remplacer par la version vectorielle (SVG) -->
+      <span class="brand-logo" aria-hidden="true">
+        <img src="assets/logo-ivoire.webp" alt="" width="501" height="549" class="logo-light">
+        <img src="assets/logo-or.webp" alt="" width="501" height="549" class="logo-gold">
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Villa La Kahina</span>
+        <span class="brand-sub">Vieux-Habitants · Guadeloupe</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Menu principal">
+      <a href="index.html">Accueil</a>
+      <a href="logements.html">Logements &amp; tarifs</a>
+      <a href="activites.html">Autour de Vieux-Habitants</a>
+      <a aria-current="page" href="contact.html" class="nav-cta">Réserver</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">Accueil</a> <span aria-hidden="true">›</span> Contact</p>
+      <h1>Demande de réservation</h1>
+      <p class="lede">Indiquez vos dates et le logement souhaité : Audrey vous confirme la disponibilité, le tarif et les modalités sous 24 à 48 h. Aucun paiement en ligne, aucune commission.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap contact-grid">
+
+      <!-- Formulaire : remplacer XXXXXXXX par l'identifiant Formspree (compte à créer avec villalakahina@gmail.com) -->
+      <form class="booking" id="bookingForm" action="https://formspree.io/f/XXXXXXXX" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Demande de réservation · Villa La Kahina">
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="field">
+          <label for="logement">Logement souhaité</label>
+          <select id="logement" name="logement" required>
+            <option value="rdc">Appartement du rez-de-jardin</option>
+            <option value="etage">Appartement de l'étage</option>
+            <option value="villa">Villa complète</option>
+            <option value="conseil">Je ne sais pas encore, conseillez-moi</option>
+          </select>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="arrivee">Arrivée</label>
+            <input type="date" id="arrivee" name="arrivee" required>
+          </div>
+          <div class="field">
+            <label for="depart">Départ</label>
+            <input type="date" id="depart" name="depart" required>
+          </div>
+        </div>
+        <p class="stay-sum" id="staySum" aria-live="polite"></p>
+        <div class="row">
+          <div class="field">
+            <label for="adultes">Adultes</label>
+            <input type="number" id="adultes" name="adultes" min="1" max="12" value="2" inputmode="numeric" required>
+          </div>
+          <div class="field">
+            <label for="enfants">Enfants</label>
+            <input type="number" id="enfants" name="enfants" min="0" max="10" value="0" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field">
+          <label for="nom">Nom et prénom</label>
+          <input type="text" id="nom" name="nom" autocomplete="name" required>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="tel">Téléphone <span class="opt">(facultatif)</span></label>
+            <input type="tel" id="tel" name="telephone" autocomplete="tel">
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">Message <span class="opt">(facultatif)</span></label>
+          <textarea id="message" name="message" rows="4" placeholder="Heure d'arrivée, lit bébé, questions…"></textarea>
+        </div>
+        <label class="consent">
+          <input type="checkbox" name="consentement" value="oui" required>
+          <span>J'accepte que mes informations soient utilisées pour répondre à ma demande (<a href="confidentialite.html">confidentialité</a>).</span>
+        </label>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-dark">Envoyer ma demande</button>
+          <a href="https://wa.me/590690504093" class="btn btn-outline" id="waSend" rel="noopener">Envoyer par WhatsApp</a>
+        </div>
+        <p class="note">Ce formulaire envoie une demande, pas une réservation ferme ni un paiement.</p>
+        <div class="form-ok" id="formOk" role="status" hidden>
+          <h2>Merci, votre demande est envoyée&nbsp;!</h2>
+          <p>Audrey vous répond sous 24 à 48 h par e-mail ou par téléphone. Pour une réponse plus rapide, écrivez-lui aussi sur WhatsApp.</p>
+        </div>
+      </form>
+
+      <aside class="contact-side">
+        <div class="side-card">
+          <h2>Contacter Audrey</h2>
+          <a href="https://wa.me/590690504093" class="way way-light" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+            <span><strong>WhatsApp</strong>+590 690 50 40 93</span>
+          </a>
+          <a href="tel:+590690504093" class="way way-light">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1Z"/></svg>
+            <span><strong>Téléphone</strong>+590 690 50 40 93</span>
+          </a>
+          <a href="mailto:villalakahina@gmail.com" class="way way-light">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            <span><strong>E-mail</strong>villalakahina@gmail.com</span>
+          </a>
+        </div>
+        <div class="side-card">
+          <h3>Bon à savoir</h3>
+          <ul class="checks">
+            <li>Arrivée dès 16 h 30, départ avant 10 h</li>
+            <li>−15 % dès 3 nuits</li>
+            <li>Forfait ménage de fin de séjour : 80 € (option)</li>
+            <li>Logement non fumeur</li>
+            <li>Vieux-Habitants, Guadeloupe : l'adresse exacte est communiquée à la réservation</li>
+          </ul>
+        </div>
+        <div class="side-card">
+          <h3>Suivez la villa</h3>
+          <p class="side-links">
+            <a href="https://www.instagram.com/villalakahina_guadeloupe/" rel="noopener">Instagram</a> ·
+            <a href="https://www.facebook.com/100080759651188" rel="noopener">Facebook</a> ·
+            <a href="https://www.tiktok.com/@villakahina.guadeloupe" rel="noopener">TikTok</a>
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <img src="assets/logo-ivoire.webp" alt="Villa La Kahina" width="501" height="549" class="footer-logo" loading="lazy">
+      <p>Location de vacances classée 3 étoiles<br>Vieux-Habitants, Guadeloupe</p>
+    </div>
+    <nav aria-label="Pages du site">
+      <a href="index.html">Accueil</a>
+      <a href="logements.html">Logements &amp; tarifs</a>
+      <a href="activites.html">Autour de Vieux-Habitants</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="socials">
+      <a href="https://www.facebook.com/100080759651188" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.7.5-1 1-1h2V2h-3a4 4 0 0 0-4 4v2H8v3.5h2V22h4V11.5h2.8l.4-3.5Z"/></svg></a>
+      <a href="https://www.instagram.com/villalakahina_guadeloupe/" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM12 3.6c2.7 0 3 0 4.1.1 2.7.1 4 1.4 4.1 4.1.1 1.1.1 1.4.1 4.1s0 3-.1 4.1c-.1 2.7-1.4 4-4.1 4.1-1.1.1-1.4.1-4.1.1s-3 0-4.1-.1c-2.7-.1-4-1.4-4.1-4.1C3.7 15 3.6 14.7 3.6 12s0-3 .1-4.1c.1-2.7 1.4-4 4.1-4.1 1.1-.1 1.4-.1 4.1-.1Z"/></svg></a>
+      <a href="https://www.tiktok.com/@villakahina.guadeloupe" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.3v13.3a2.9 2.9 0 1 1-2-2.8V9.2a6.2 6.2 0 1 0 5.3 6.1V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7a4.4 4.4 0 0 1-4.4-4.7Z"/></svg></a>
+    </div>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© 2026 Villa La Kahina · Photos : Gîtes de France Guadeloupe et Villa La Kahina</p>
+    <p><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cgv.html">Conditions de location</a></p>
+  </div>
+</footer>
+
+<script src="js/main.js?v=6"></script>
+</body>
+</html>

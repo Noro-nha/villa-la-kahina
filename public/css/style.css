@@ -318,3 +318,71 @@ figure img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--
   .rates th, .rates td { padding: 12px; }
 }
 .photo[data-credit] { position: relative; }
+
+/* ===== Autour de Vieux-Habitants ===== */
+.jump { display: flex; gap: 8px; padding-block: 20px 0; }
+.jump a { flex: none; text-decoration: none; font-size: 15px; padding: 9px 18px; border-radius: 999px; background: var(--blanc); border: 1px solid rgba(31, 60, 69, .15); }
+.jump a:hover { border-color: var(--or); }
+.spot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.spot { background: var(--blanc); border-radius: calc(var(--radius) + 4px); padding: 10px; }
+.spot-body { padding: 18px 14px 12px; }
+.spot-body p { font-size: 15px; color: var(--brun-soft); margin: 0; }
+.spot-body .spot-time { font: 500 30px/1 var(--serif); color: var(--terre); margin-bottom: 8px; }
+.spot h3 { margin-bottom: 8px; }
+.ideas { list-style: none; padding: 0; margin: 0 0 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
+.ideas li { padding: 26px 0; border-top: 1px solid rgba(31, 60, 69, .15); }
+.ideas h3 { font-size: 24px; }
+.ideas p { font-size: 15px; color: var(--brun-soft); margin: 0; }
+.practical { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 64px; }
+.practical h3 { font-size: 26px; }
+.emergency { background: var(--mer); color: var(--sable); border-radius: var(--radius); padding: 28px 30px; }
+.emergency h3 { color: var(--blanc); }
+.sos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; font-size: 15px; }
+.sos b { display: inline-block; min-width: 2.6em; font: 500 26px/1 var(--serif); color: var(--or-clair); }
+.actions.center { justify-content: center; }
+
+/* ===== Contact ===== */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.booking { position: relative; background: var(--blanc); border-radius: calc(var(--radius) + 4px); padding: clamp(22px, 3vw, 40px); display: grid; gap: 18px; }
+.row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 14px; font-weight: 500; }
+.opt { font-weight: 400; color: var(--brun-soft); }
+.field input, .field select, .field textarea { width: 100%; min-height: 48px; padding: 11px 14px; font: 16px var(--sans); color: var(--brun); background: var(--sable); border: 1.5px solid rgba(31, 60, 69, .18); border-radius: 10px; }
+.field textarea { resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--or); box-shadow: 0 0 0 3px rgba(176, 136, 80, .2); }
+.field [aria-invalid=true] { border-color: #b4483a; }
+.stay-sum { margin: -6px 0 0; font-size: 14px; color: var(--terre); min-height: 1.2em; }
+.consent { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--brun-soft); }
+.consent input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--terre); }
+.consent a { color: var(--terre); }
+.form-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn-outline { border-color: var(--brun); color: var(--brun); }
+.btn-outline:hover { background: var(--brun); color: var(--sable); }
+.booking .btn { cursor: pointer; }
+.form-error { margin: 0; padding: 12px 16px; border-radius: 10px; background: #f6e3df; color: #8a3326; font-size: 15px; }
+.form-ok { position: absolute; inset: 0; background: var(--blanc); border-radius: inherit; padding: clamp(28px, 4vw, 56px); display: grid; align-content: center; }
+.form-ok[hidden] { display: none; }
+.hp { position: absolute; left: -9999px; }
+.contact-side { display: grid; gap: 20px; }
+.side-card { background: var(--sable-2); border-radius: var(--radius); padding: 26px 28px; }
+.side-card h2 { font-size: 30px; }
+.side-card h3 { font-size: 24px; }
+.side-card .way { margin-top: 10px; }
+.way-light { background: var(--blanc); border-color: rgba(31, 60, 69, .12); color: var(--brun); }
+.way-light:hover { background: var(--sable); }
+.way-light svg { color: var(--terre); fill: var(--terre); }
+.side-links a { color: var(--terre); }
+
+@media (max-width: 960px) {
+  .spot-grid, .ideas { grid-template-columns: minmax(0, 1fr); max-width: 620px; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .practical { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .form-actions .btn { flex: 1 1 100%; }
+}
+.consent input[aria-invalid=true] { outline: 2px solid #b4483a; outline-offset: 2px; }

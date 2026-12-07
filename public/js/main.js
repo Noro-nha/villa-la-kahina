@@ -272,5 +272,82 @@
     render();
   }
 
+
+  /* Formulaire de demande de réservation */
+  const form = document.getElementById("bookingForm");
+  if (form) {
+    const $ = (id) => document.getElementById(id);
+    const sel = $("logement"), arr = $("arrivee"), dep = $("depart");
+    const pad = (n) => String(n).padStart(2, "0");
+    const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    arr.min = iso(today);
+    const pre = new URLSearchParams(location.search).get("logement");
+    if (pre && [...sel.options].some((o) => o.value === pre)) sel.value = pre;
+
+    const nights = () => (arr.value && dep.value ? Math.round((parse(dep.value) - parse(arr.value)) / 864e5) : 0);
+    const fmt = (s) => parse(s).toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
+    const update = () => {
+      if (arr.value) {
+        const next = parse(arr.value); next.setDate(next.getDate() + 1);
+        dep.min = iso(next);
+      }
+      const n = nights();
+      $("staySum").textContent = n > 0
+        ? `${n} nuit${n > 1 ? "s" : ""}${n >= 3 ? " · vous bénéficiez de −15 % sur l'hébergement" : ""}`
+        : "";
+      const lines = [
+        "Bonjour Audrey, je souhaite réserver à la Villa La Kahina.",
+        `Logement : ${sel.options[sel.selectedIndex].text}`,
+        arr.value && dep.value ? `Dates : du ${fmt(arr.value)} au ${fmt(dep.value)} (${n} nuit${n > 1 ? "s" : ""})` : "",
+        `Voyageurs : ${$("adultes").value || 0} adulte(s), ${$("enfants").value || 0} enfant(s)`,
+        $("nom").value ? `Nom : ${$("nom").value}` : "",
+        $("message").value ? `Message : ${$("message").value}` : "",
+      ].filter(Boolean);
+      $("waSend").href = "https://wa.me/590690504093?text=" + encodeURIComponent(lines.join("\n"));
+    };
+    form.addEventListener("input", update);
+    update();
+
+    const err = $("formError");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+      const bad = [...form.querySelectorAll("[required]")].filter((el) => !el.checkValidity());
+      if (nights() < 1 && arr.value && dep.value) bad.push(dep);
+      if (bad.length) {
+        bad.forEach((el) => el.setAttribute("aria-invalid", "true"));
+        err.textContent = nights() < 1 && arr.value && dep.value
+          ? "La date de départ doit être après la date d'arrivée."
+          : "Merci de compléter les champs en rouge.";
+        err.hidden = false;
+        bad[0].focus();
+        return;
+      }
+      if (form.action.includes("XXXXXXXX")) {
+        err.textContent = "Le formulaire n'est pas encore relié à la boîte mail (maquette). En attendant, utilisez le bouton WhatsApp.";
+        err.hidden = false;
+        return;
+      }
+      const btn = form.querySelector("[type=submit]");
+      btn.disabled = true;
+      btn.textContent = "Envoi en cours…";
+      try {
+        const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+        if (!res.ok) throw new Error(res.status);
+        $("formOk").hidden = false;
+        $("formOk").scrollIntoView({ block: "center" });
+      } catch {
+        err.textContent = "L'envoi n'a pas fonctionné. Réessayez, ou écrivez directement à Audrey sur WhatsApp.";
+        err.hidden = false;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Envoyer ma demande";
+      }
+    });
+  }
+
   root.classList.remove("no-js");
 }

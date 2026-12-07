@@ -10,8 +10,8 @@ Polices hébergées dans `public/fonts/` (EB Garamond, Inter) : aucun appel à G
 Tout le site publié est dans `public/`.
 1. `index.html` : **Accueil** : vidéo d'ouverture, présentation, atouts, 3 logements, offre −15 %, avis, Vieux-Habitants, contact.
 2. `logements.html` : **Logements et tarifs** : page à onglets (Rez-de-jardin `#logement-1`, Étage `#logement-2`, Villa complète `#maison`, Tarifs et disponibilités `#tarifs`). Chaque onglet : galerie défilante (clic = photo en grand), description, équipements, bouton vers le formulaire.
-3. `activites.html` : **Activités autour de Vieux-Habitants**. *À faire.*
-4. `contact.html` : **Contact** : formulaire de demande de réservation (sans paiement en ligne), WhatsApp, Facebook, Instagram. *À faire.*
+3. `activites.html` : **Autour de Vieux-Habitants** : 3 plages (photos à fournir), idées de sorties, infos pratiques (courses, santé, trajets) et numéros d'urgence. Repris du livret **sans aucune adresse ni nom de praticien**.
+4. `contact.html` : **Contact** : formulaire de demande de réservation (logement pré-sélectionné via `?logement=rdc|etage|villa`, dates, voyageurs, calcul des nuits), bouton « Envoyer par WhatsApp » qui pré-remplit le message, coordonnées et réseaux.
 - Pages légales : `mentions-legales.html`, `confidentialite.html`, `cgv.html` (conditions de location). *À faire.*
 
 Réservation sur le modèle de havredefaup.fr : calendrier de disponibilités par logement + formulaire de demande (dates, voyageurs, coordonnées), confirmation par Audrey sous 24 à 48 h. Pas de paiement en ligne ni de synchronisation Airbnb (hors devis).
@@ -71,7 +71,7 @@ Les photos attendues sont des blocs `.ph` qui affichent le nom de fichier attend
 ## Mise en ligne
 - Code sur GitHub (`Noro-nha/villa-la-kahina`), hébergement Cloudflare Pages (dossier de sortie = `public`, pas de commande de build).
 - **Nom de domaine `villalakahina.fr` : acheté en dernier, au moment de la mise en ligne, avec la cliente.**
-- Formulaire : à brancher (Formspree ou équivalent) sur villalakahina@gmail.com.
+- Formulaire : créer un formulaire **Formspree** avec villalakahina@gmail.com, puis remplacer `XXXXXXXX` dans l'attribut `action` de `contact.html`. Tant que ce n'est pas fait, le bouton d'envoi affiche un message et renvoie vers WhatsApp.
 
 ## Planning
 Objectif : mise en ligne avant le 31 janvier 2027, sous réserve des retours de la cliente (le délai du devis est suspendu tant qu'un contenu ou une validation manque).
