@@ -35,17 +35,24 @@ On n'indique **que la commune** : Vieux-Habitants (97119), Guadeloupe. Jamais l'
 Couleurs tirées du logo : or `#b08850` (or foncé `#86663a` pour les boutons et liens), bleu mer `#1d4f5c`, fond ivoire `#fbf7f1`.
 Logo : `assets/logo-or.webp` (sur fond clair) et `assets/logo-ivoire.webp` (sur fond sombre / vidéo), détourés depuis le JPEG WhatsApp (593 px) en attendant le fichier source.
 
-## Sources reçues (WeTransfer du 02/12/2026)
-- Logo (JPEG basse définition), carte de visite avec QR code, livret d'accueil (13 pages).
-- **Aucune photo de la villa** dans l'envoi : à redemander.
+## Sources reçues
+- WeTransfer logo + communication (02/12/2026) : logo (JPEG basse définition), carte avec QR code, livret d'accueil.
+- WeTransfer photos rez-de-jardin et étage (02/12/2026), rangés sur le Mac dans `Documents/villa-la-kahina/AUDREY GRENADIN - VILLA KAHINA/`.
 - Infos reprises du livret : 2 appartements indépendants (rez-de-jardin + étage) avec entrée, parking et jacuzzi privatif ; propriété clôturée avec portail ; clim dans chaque chambre, smart TV 4K, wi-fi ; équipements bébé et matériel de plage prêtés ; arrivée dès 16 h 30, départ avant 10 h ; forfait ménage 80 € ; plages de l'Étang (2 min), Simaho (4 min), Rocroy (6 min).
 - ⚠️ Le livret contient l'adresse exacte et le mot de passe wi-fi : **ne jamais le mettre en ligne** ni reprendre ces informations sur le site.
+
+## Photos
+41 photos sélectionnées dans `public/assets/photos/`, en WebP, chacune en deux tailles (`nom.webp` jusqu'à 1600 px, `nom-800.webp` pour mobile, via `srcset`).
+Préfixes : `villa-` (extérieurs), `rdc-` (rez-de-jardin), `etage-` (étage).
+- Les photos du **rez-de-jardin** viennent des PDF « Gîtes de France », qui ne contiennent que du 750 px : exportées en 1000 px max, un peu douces en grand. **Demander les originaux HD** (photographe Gîtes de France).
+- Les photos du dossier « PHOTO VK2 GITE DE FRANCE 2026 » portent le filigrane « © Gîtes de France - Guadeloupe » : **non utilisées**. Vérifier avec Audrey qu'elle a le droit d'utiliser les photos Gîtes de France sur son propre site (le devis prévoit qu'elle garantit les droits).
+- La vidéo reçue (story Instagram d'une voyageuse, verticale, de nuit) n'est pas utilisable en ouverture : on garde la vidéo de Vieux-Habitants en attendant la vidéo drone.
 
 ## Contenus à compléter
 Tout texte à fournir est surligné en jaune (classe `.todo`) : retirer la classe une fois rempli.
 Les photos attendues sont des blocs `.ph` qui affichent le nom de fichier attendu : déposer l'image dans `public/assets/photos/` puis remplacer le bloc par une balise `<img>` (avec `alt`, `width`, `height`, `loading="lazy"`).
 - Logo en haute définition (SVG, PDF ou PNG transparent, fichier source du graphiste).
-- **Photos de la villa** : extérieurs, vue, jacuzzis, chaque pièce des deux appartements (idéalement 2000 px de large minimum).
+- Photos HD du rez-de-jardin (originaux du shooting Gîtes de France) et une ou deux photos de Vieux-Habitants (plage de l'Étang, bourg).
 - Nom, capacité et nombre de chambres de chaque appartement (noms provisoires : « rez-de-jardin » et « étage »).
 - Tarifs haute / basse saison par logement (le Taplink indique 85 € / 95 € la nuit : à confirmer, pour quel logement ?).
 - Liste des activités autour de Vieux-Habitants et temps de trajet.
