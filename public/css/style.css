@@ -2,21 +2,24 @@
   VOICE   chaleureux, accueillant, une maison de famille aux Antilles
   IDEA    une carte postale de la Côte-sous-le-Vent : la mer au couchant, les mornes, la villa sur les hauteurs
   PICTURE vidéo de Vieux-Habitants en ouverture, illustration de la côte en attendant / en secours
-  COLOUR  terre cuite (#984631) et brun (#422b1a) du logo, sable rosé, bleu mer en accent
+  COLOUR  or du logo (#b08850), bleu mer profond des Caraïbes, ivoire et sable clair
   TYPE    EB Garamond (titres) + Inter (texte), hébergées sur le site
   LAYOUT  grandes bandes pleine largeur, colonnes texte / photo alternées
 */
 :root {
   color-scheme: light;
-  --terre: #984631;
-  --terre-dark: #7a3626;
-  --brun: #422b1a;
-  --brun-soft: #6b5242;
-  --sable: #f6eee8;
-  --sable-2: #efdfd7;
-  --rose: #dfa78e;
-  --mer: #1d5662;
-  --blanc: #fffaf6;
+  --or: #b08850;          /* or du logo */
+  --or-clair: #d9bd8c;
+  --terre: #86663a;       /* or foncé : boutons et liens (contraste suffisant sur ivoire) */
+  --terre-dark: #6c5130;
+  --brun: #1f3c45;        /* texte : bleu mer très sombre */
+  --brun-soft: #50656b;
+  --sable: #fbf7f1;       /* fond ivoire */
+  --sable-2: #f2eadf;
+  --rose: #eadcc2;        /* bande de l'offre : sable doré */
+  --mer: #1d4f5c;
+  --mer-deep: #163d48;
+  --blanc: #fffdf9;
   --radius: 14px;
   --serif: "EB Garamond", Georgia, "Times New Roman", serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -51,8 +54,14 @@ p { margin: 0 0 1em; }
 /* En-tête */
 .site-header { position: fixed; inset: 0 0 auto; z-index: 50; color: var(--blanc); transition: background .3s, color .3s, box-shadow .3s; }
 .site-header.solid { background: var(--sable); color: var(--brun); box-shadow: 0 1px 0 rgba(66, 43, 26, .1); }
-.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }
-.brand { text-decoration: none; display: grid; line-height: 1.1; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 84px; }
+.brand { text-decoration: none; display: flex; align-items: center; gap: 12px; line-height: 1.1; }
+.brand-logo { position: relative; width: 58px; height: 64px; flex: none; }
+.brand-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .3s; }
+.brand-text { display: grid; }
+.logo-gold { opacity: 0; }
+.site-header.solid .logo-gold, .menu-open .logo-gold { opacity: 1; }
+.site-header.solid .logo-light, .menu-open .logo-light { opacity: 0; }
 .brand-name { font: 500 26px/1 var(--serif); }
 .brand-sub { font-size: 12px; opacity: .85; margin-top: 4px; }
 .nav { display: flex; align-items: center; gap: 30px; font-size: 15px; }
@@ -81,7 +90,7 @@ p { margin: 0 0 1em; }
 .hero-sound { position: absolute; right: max(5vw, 18px); bottom: 24px; z-index: 2; font: 13px var(--sans); color: var(--blanc); background: rgba(42, 33, 24, .45); border: 1px solid rgba(255, 250, 246, .4); border-radius: 999px; padding: 10px 16px; min-height: 44px; cursor: pointer; }
 
 /* Photos à venir */
-.ph { margin: 0; position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); background: repeating-linear-gradient(135deg, var(--sable-2) 0 14px, #e8d3c8 14px 28px); display: grid; place-items: center; text-align: center; color: var(--brun-soft); font-size: 14px; padding: 20px; overflow: hidden; }
+.ph { margin: 0; position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); background: repeating-linear-gradient(135deg, var(--sable-2) 0 14px, #e9dfcf 14px 28px); display: grid; place-items: center; text-align: center; color: var(--brun-soft); font-size: 14px; padding: 20px; overflow: hidden; }
 .ph::after { content: attr(data-file); position: absolute; bottom: 12px; left: 12px; right: 12px; font-size: 12px; opacity: .75; }
 .ph-tall { aspect-ratio: 4 / 5; }
 figure img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
@@ -91,12 +100,18 @@ figure img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--
 .split p { max-width: 56ch; }
 .split-rev .btn { margin-top: 12px; }
 .area { background: var(--sable-2); }
+.trips { list-style: none; padding: 0; margin: 8px 0 10px; max-width: 520px; border-top: 1px solid rgba(31, 60, 69, .15); }
+.trips li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(31, 60, 69, .15); }
+.trips span { display: grid; }
+.trips em { font-style: normal; font-size: 14px; color: var(--brun-soft); }
+.trips b { font: 500 22px/1 var(--serif); color: var(--terre); white-space: nowrap; }
+.note { font-size: 13px; color: var(--brun-soft); }
 
 /* Atouts */
-.perks { background: var(--brun); color: var(--sable); padding-block: 56px; }
+.perks { background: var(--mer); color: var(--sable); padding-block: 56px; }
 .perk-list { list-style: none; padding: 0; margin-block: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
 .perk-list li { display: grid; gap: 4px; }
-.perk-list svg { width: 38px; height: 38px; fill: none; stroke: var(--rose); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 10px; }
+.perk-list svg { width: 38px; height: 38px; fill: none; stroke: var(--or-clair); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 10px; }
 .perk-list strong { font: 500 22px/1.2 var(--serif); color: var(--blanc); }
 .perk-list span { font-size: 14px; opacity: .8; }
 
@@ -123,7 +138,7 @@ figure img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--
 .review-track::-webkit-scrollbar { display: none; }
 .review { scroll-snap-align: start; margin: 0; background: var(--blanc); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; }
 .review p { font: 400 19px/1.5 var(--serif); }
-.review .rating { color: var(--terre); font: 16px var(--sans); letter-spacing: .15em; margin-bottom: 14px; }
+.review .rating { color: var(--or); font: 16px var(--sans); letter-spacing: .15em; margin-bottom: 14px; }
 .review footer { margin-top: auto; font-weight: 500; font-size: 15px; }
 .review-nav { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
 .review-nav .link { margin-left: auto; }
@@ -131,7 +146,7 @@ figure img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--
 .round:hover { background: var(--brun); color: var(--sable); }
 
 /* Contact */
-.contact-cta { background: var(--terre); color: var(--blanc); text-align: center; }
+.contact-cta { background: var(--mer); color: var(--blanc); text-align: center; }
 .contact-cta p { max-width: 52ch; margin-inline: auto; opacity: .92; }
 .contact-ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 40px auto; max-width: 960px; }
 .way { display: flex; align-items: center; gap: 14px; text-align: left; text-decoration: none; background: rgba(255, 250, 246, .1); border: 1px solid rgba(255, 250, 246, .3); border-radius: var(--radius); padding: 18px 20px; transition: background .2s; }
@@ -141,7 +156,7 @@ figure img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--
 .way strong { font: 500 19px/1.2 var(--serif); }
 
 /* Pied de page */
-.site-footer { background: var(--brun); color: var(--sable); padding-block: 64px 28px; font-size: 15px; }
+.site-footer { background: var(--mer-deep); color: var(--sable); padding-block: 64px 28px; font-size: 15px; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 40px; }
 .site-footer nav { display: grid; gap: 8px; align-content: start; }
 .site-footer a { text-decoration: none; opacity: .85; }
@@ -195,3 +210,4 @@ figure img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--
   .reveal { opacity: 1; transform: none; transition: none; }
   .stay, .hero-media iframe { transition: none; }
 }
+.footer-logo { width: 110px; height: auto; margin-bottom: 16px; }

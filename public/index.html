@@ -14,8 +14,9 @@
 <meta property="og:description" content="Location de vacances classée 3 étoiles, vue mer et montagnes, sur la Côte-sous-le-Vent. Réservation en direct.">
 <link rel="preload" href="fonts/eb-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts.css?v=1">
-<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="icon" href="assets/logo-or.png" type="image/png">
+<link rel="stylesheet" href="css/fonts.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,9 +46,15 @@
 <header class="site-header" id="top">
   <div class="wrap header-inner">
     <a href="index.html" class="brand" aria-label="Villa La Kahina, accueil">
-      <!-- Remplacer par le logo : <img src="assets/logo.svg" alt="Villa La Kahina" width="…" height="…"> -->
-      <span class="brand-name">Villa La Kahina</span>
-      <span class="brand-sub">Vieux-Habitants · Guadeloupe</span>
+      <!-- Logo provisoire détouré depuis un JPEG basse définition : à remplacer par la version vectorielle (SVG) -->
+      <span class="brand-logo" aria-hidden="true">
+        <img src="assets/logo-ivoire.webp" alt="" width="501" height="549" class="logo-light">
+        <img src="assets/logo-or.webp" alt="" width="501" height="549" class="logo-gold">
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Villa La Kahina</span>
+        <span class="brand-sub">Vieux-Habitants · Guadeloupe</span>
+      </span>
     </a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Menu principal">
@@ -134,9 +141,10 @@
     <div class="wrap split">
       <div class="reveal">
         <h2>Bienvenue à la Villa La Kahina</h2>
-        <p>Nichée dans les hauteurs de Vieux-Habitants, la villa offre une vue dégagée sur la mer et sur les montagnes de la Basse-Terre. Tout y est neuf, soigné et pensé pour que vous vous sentiez chez vous dès l'arrivée, en couple, en famille ou entre amis.</p>
+        <p>Nichée dans les hauteurs de Vieux-Habitants, la villa offre une vue dégagée sur la mer et sur les montagnes de la Basse-Terre. Elle réunit deux appartements indépendants, chacun avec son entrée, sa place de parking et son jacuzzi privatif, dans une propriété entièrement clôturée, au calme d'un quartier résidentiel.</p>
+        <p>Tout y est neuf et pensé pour votre confort : chambres climatisées, smart TV 4K, wi-fi, linge de maison fourni. Pour les familles, lit parapluie, chaise haute et jeux sont prêtés gratuitement, tout comme le matériel de plage : chaises, glacière, masques et tubas.</p>
         <p>Audrey vous accueille personnellement et reste disponible pendant tout votre séjour pour vous conseiller les plus beaux coins de la Côte-sous-le-Vent.</p>
-        <p class="todo">Texte à compléter avec Audrey : capacité totale, nombre de chambres, piscine, terrasse, équipements phares.</p>
+        <p class="todo">À compléter avec Audrey : capacité de chaque appartement et nombre de chambres.</p>
       </div>
       <figure class="ph ph-tall reveal" data-file="assets/photos/villa-vue-mer.jpg">
         <span>Photo de la villa avec la vue mer</span>
@@ -153,19 +161,19 @@
         <span>Meublé de tourisme classé par Atout France</span>
       </li>
       <li class="reveal">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24h36v6a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8zM12 38l-2 4M36 38l2 4M17 18c-2-3 2-5 0-8M24 18c-2-3 2-5 0-8M31 18c-2-3 2-5 0-8"/></svg>
+        <strong>Jacuzzi privatif</strong>
+        <span>Un par appartement, rien que pour vous</span>
+      </li>
+      <li class="reveal">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34l12-16 8 10 6-7 14 13M4 40c6-3 10-3 16 0s10 3 16 0 8-2 8-2"/></svg>
-        <strong>Vue mer et montagnes</strong>
-        <span>Sur les hauteurs de la Côte-sous-le-Vent</span>
+        <strong>La plage à 2 minutes</strong>
+        <span>Vue mer et montagnes depuis les hauteurs</span>
       </li>
       <li class="reveal">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 22l14-12 14 12v18H10zM20 40V28h8v12"/></svg>
         <strong>Réservation en direct</strong>
         <span>Sans plateforme, sans commission</span>
-      </li>
-      <li class="reveal">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="17" cy="17" r="5"/><circle cx="31" cy="31" r="5"/><path d="M36 12L12 36"/></svg>
-        <strong>−15 % dès 3 nuits</strong>
-        <span>Sur le tarif de l'hébergement</span>
       </li>
     </ul>
   </section>
@@ -175,13 +183,14 @@
     <div class="wrap">
       <div class="section-head reveal">
         <h2>Trois façons de séjourner</h2>
-        <p>Deux logements indépendants, ou toute la maison pour les grandes tribus. Tarifs et disponibilités sur la page des logements.</p>
+        <p>L'un des deux appartements, ou toute la villa pour les familles et les groupes d'amis. Tarifs et disponibilités sur la page des logements.</p>
       </div>
       <div class="stay-grid">
         <a href="logements.html#logement-1" class="stay reveal">
           <figure class="ph" data-file="assets/photos/logement-1.jpg"><span>Photo logement 1</span></figure>
           <div class="stay-body">
-            <h3 class="todo">Logement 1</h3>
+            <h3 class="todo">L'appartement du rez-de-jardin</h3>
+            <p class="meta">Entrée indépendante · jacuzzi privatif</p>
             <p class="meta todo">X personnes · X chambres</p>
             <span class="go">Voir le logement <span aria-hidden="true">→</span></span>
           </div>
@@ -189,17 +198,19 @@
         <a href="logements.html#logement-2" class="stay reveal">
           <figure class="ph" data-file="assets/photos/logement-2.jpg"><span>Photo logement 2</span></figure>
           <div class="stay-body">
-            <h3 class="todo">Logement 2</h3>
+            <h3 class="todo">L'appartement de l'étage</h3>
+            <p class="meta">Entrée indépendante · jacuzzi privatif</p>
             <p class="meta todo">X personnes · X chambres</p>
             <span class="go">Voir le logement <span aria-hidden="true">→</span></span>
           </div>
         </a>
         <a href="logements.html#maison" class="stay reveal">
-          <figure class="ph" data-file="assets/photos/maison-complete.jpg"><span>Photo de la maison</span></figure>
+          <figure class="ph" data-file="assets/photos/villa-complete.jpg"><span>Photo de la villa</span></figure>
           <div class="stay-body">
-            <h3>La maison complète</h3>
+            <h3>La villa complète</h3>
+            <p class="meta">Les deux appartements · 2 jacuzzis</p>
             <p class="meta todo">X personnes · X chambres</p>
-            <span class="go">Voir la maison <span aria-hidden="true">→</span></span>
+            <span class="go">Voir la villa <span aria-hidden="true">→</span></span>
           </div>
         </a>
       </div>
@@ -258,9 +269,16 @@
       </figure>
       <div class="reveal">
         <h2>Vieux-Habitants, la Guadeloupe côté soleil couchant</h2>
-        <p>Sur la Côte-sous-le-Vent, la commune s'étire de la mer jusqu'aux montagnes : plages de sable volcanique, rivières fraîches, vallées plantées de caféiers et routes qui serpentent dans la forêt.</p>
-        <p>Depuis la villa, vous rejoignez en quelques minutes la mer, les sentiers de randonnée et les spots de plongée de la côte.</p>
-        <p class="todo">Liste des incontournables à valider avec Audrey (plages, cascades, musées, restaurants) et temps de trajet.</p>
+        <p>Sur la Côte-sous-le-Vent, la commune s'étire de la mer jusqu'aux montagnes : plages de sable noir, rivières fraîches, randonnées, cascades et restaurants les pieds dans l'eau. Tout est à quelques minutes de la villa.</p>
+        <ul class="trips">
+          <li><span>Plage de l'Étang <em>sable noir, idéale en famille</em></span><b>2 min</b></li>
+          <li><span>Plage de Simaho <em>restaurants en bord de mer</em></span><b>4 min</b></li>
+          <li><span>Plage de Rocroy <em>carbets et restaurant</em></span><b>6 min</b></li>
+          <li><span>Marché de Basse-Terre <em>épices, fruits, rhum</em></span><b>19 min</b></li>
+          <li><span>Bateau pour les Saintes <em>depuis Trois-Rivières</em></span><b>40 min</b></li>
+          <li><span>Aéroport Pôle Caraïbes</span><b>1 h 15</b></li>
+        </ul>
+        <p class="note">Temps de trajet en voiture depuis la villa.</p>
         <a href="activites.html" class="btn btn-dark">Que faire autour de la villa</a>
       </div>
     </div>
@@ -294,7 +312,7 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <p class="brand-name">Villa La Kahina</p>
+      <img src="assets/logo-ivoire.webp" alt="Villa La Kahina" width="501" height="549" class="footer-logo" loading="lazy">
       <p>Location de vacances classée 3 étoiles<br>Vieux-Habitants, Guadeloupe</p>
     </div>
     <nav aria-label="Pages du site">
@@ -315,6 +333,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=1"></script>
+<script src="js/main.js?v=2"></script>
 </body>
 </html>

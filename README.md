@@ -31,18 +31,29 @@ L'illustration de la côte s'affiche tant que la vidéo n'est pas prête, et res
 ## Localisation : discrétion
 On n'indique **que la commune** : Vieux-Habitants (97119), Guadeloupe. Jamais l'adresse exacte, ni de carte avec un repère précis (demande de la cliente, pour éviter les visites non souhaitées). Pas de coordonnées GPS dans les données structurées.
 
+## Charte
+Couleurs tirées du logo : or `#b08850` (or foncé `#86663a` pour les boutons et liens), bleu mer `#1d4f5c`, fond ivoire `#fbf7f1`.
+Logo : `assets/logo-or.webp` (sur fond clair) et `assets/logo-ivoire.webp` (sur fond sombre / vidéo), détourés depuis le JPEG WhatsApp (593 px) en attendant le fichier source.
+
+## Sources reçues (WeTransfer du 02/12/2026)
+- Logo (JPEG basse définition), carte de visite avec QR code, livret d'accueil (13 pages).
+- **Aucune photo de la villa** dans l'envoi : à redemander.
+- Infos reprises du livret : 2 appartements indépendants (rez-de-jardin + étage) avec entrée, parking et jacuzzi privatif ; propriété clôturée avec portail ; clim dans chaque chambre, smart TV 4K, wi-fi ; équipements bébé et matériel de plage prêtés ; arrivée dès 16 h 30, départ avant 10 h ; forfait ménage 80 € ; plages de l'Étang (2 min), Simaho (4 min), Rocroy (6 min).
+- ⚠️ Le livret contient l'adresse exacte et le mot de passe wi-fi : **ne jamais le mettre en ligne** ni reprendre ces informations sur le site.
+
 ## Contenus à compléter
 Tout texte à fournir est surligné en jaune (classe `.todo`) : retirer la classe une fois rempli.
 Les photos attendues sont des blocs `.ph` qui affichent le nom de fichier attendu : déposer l'image dans `public/assets/photos/` puis remplacer le bloc par une balise `<img>` (avec `alt`, `width`, `height`, `loading="lazy"`).
-- Logo (de préférence en SVG ou PNG transparent) → remplacer le texte « Villa La Kahina » dans l'en-tête.
-- Nom, capacité, chambres et équipements de chacun des 3 logements.
+- Logo en haute définition (SVG, PDF ou PNG transparent, fichier source du graphiste).
+- **Photos de la villa** : extérieurs, vue, jacuzzis, chaque pièce des deux appartements (idéalement 2000 px de large minimum).
+- Nom, capacité et nombre de chambres de chaque appartement (noms provisoires : « rez-de-jardin » et « étage »).
 - Tarifs haute / basse saison par logement (le Taplink indique 85 € / 95 € la nuit : à confirmer, pour quel logement ?).
 - Liste des activités autour de Vieux-Habitants et temps de trajet.
 - Vidéo drone.
 
 ## À demander plus tard (CGV et infos légales)
 - [ ] **Numéro d'enregistrement du meublé de tourisme** (déclaration en mairie) : à afficher sur le site si la commune l'exige.
-- [ ] Nom / raison sociale, statut, SIRET, adresse du loueur (mentions légales).
+- [ ] Nom / raison sociale, statut, adresse du loueur (mentions légales). SIRET connu : 981 159 627 00018, APE 5520Z (vu sur le livret).
 - [ ] Conditions de location : acompte, caution, annulation, heures d'arrivée et de départ, taxe de séjour, animaux, nombre max de voyageurs.
 
 ## Mise en ligne
