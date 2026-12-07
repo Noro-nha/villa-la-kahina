@@ -238,6 +238,7 @@ figure img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--
 .tabs::-webkit-scrollbar { display: none; }
 .tabs [role=tab] { flex: none; min-height: 56px; padding: 0 20px; border: 0; background: none; font: 500 16px var(--sans); color: var(--brun-soft); border-bottom: 2.5px solid transparent; cursor: pointer; }
 .tabs [role=tab]:hover { color: var(--brun); }
+.tabs [role=tab]:focus-visible { outline-offset: -4px; }
 .tabs [role=tab][aria-selected=true] { color: var(--brun); border-color: var(--or); }
 .panel { padding-top: 48px; }
 .panel[hidden] { display: none; }
