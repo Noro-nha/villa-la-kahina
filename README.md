@@ -1,0 +1,63 @@
+# Villa La Kahina : site vitrine
+
+Site de location de vacances de la Villa La Kahina (Audrey Grenadin), meublé de tourisme classé 3 étoiles à Vieux-Habitants, Guadeloupe.
+Devis n° 2026-002-B : site multi-page de 4 pages + formation prise en main (1 450 €).
+
+Site statique (HTML + CSS + JS vanilla), sans build ni dépendances. Domaine prévu : **villalakahina.fr** (pas encore acheté, voir plus bas).
+Polices hébergées dans `public/fonts/` (EB Garamond, Inter) : aucun appel à Google Fonts.
+
+## Structure (arborescence du devis)
+Tout le site publié est dans `public/`.
+1. `index.html` : **Accueil** : vidéo d'ouverture, présentation, atouts, 3 logements, offre −15 %, avis, Vieux-Habitants, contact.
+2. `logements.html` : **Logements et tarifs** : page à onglets (Logement 1, Logement 2, Logement 3 = maison complète, Tarifs haute / basse saison + calendrier de disponibilités mis à jour à la main). *À faire.*
+3. `activites.html` : **Activités autour de Vieux-Habitants**. *À faire.*
+4. `contact.html` : **Contact** : formulaire de demande de réservation (sans paiement en ligne), WhatsApp, Facebook, Instagram. *À faire.*
+- Pages légales : `mentions-legales.html`, `confidentialite.html`, `cgv.html` (conditions de location). *À faire.*
+
+Réservation sur le modèle de havredefaup.fr : calendrier de disponibilités par logement + formulaire de demande (dates, voyageurs, coordonnées), confirmation par Audrey sous 24 à 48 h. Pas de paiement en ligne ni de synchronisation Airbnb (hors devis).
+
+## Aperçu local
+```
+python3 -m http.server 8080 --directory public
+```
+
+## Vidéo d'ouverture
+Bloc `.hero` de `index.html` :
+- en attendant la vidéo drone de la villa : `data-youtube="X_nxwcX1bg4"` (vidéo de Vieux-Habitants, chargée depuis youtube-nocookie.com, sans le son, en boucle) ;
+- une fois la vidéo de la cliente reçue : déposer le MP4 compressé (10 à 20 s, 1080p, ~3 à 6 Mo) dans `public/assets/video/`, retirer `data-youtube` et mettre `data-video="assets/video/villa-la-kahina.mp4"`.
+L'illustration de la côte s'affiche tant que la vidéo n'est pas prête, et reste seule si le visiteur a demandé à réduire les animations ou économise ses données. Un bouton permet de mettre la vidéo en pause.
+⚠️ La vidéo YouTube appartient à son auteur : à remplacer dès que possible, et à mentionner dans la politique de confidentialité tant qu'elle est intégrée.
+
+## Localisation : discrétion
+On n'indique **que la commune** : Vieux-Habitants (97119), Guadeloupe. Jamais l'adresse exacte, ni de carte avec un repère précis (demande de la cliente, pour éviter les visites non souhaitées). Pas de coordonnées GPS dans les données structurées.
+
+## Contenus à compléter
+Tout texte à fournir est surligné en jaune (classe `.todo`) : retirer la classe une fois rempli.
+Les photos attendues sont des blocs `.ph` qui affichent le nom de fichier attendu : déposer l'image dans `public/assets/photos/` puis remplacer le bloc par une balise `<img>` (avec `alt`, `width`, `height`, `loading="lazy"`).
+- Logo (de préférence en SVG ou PNG transparent) → remplacer le texte « Villa La Kahina » dans l'en-tête.
+- Nom, capacité, chambres et équipements de chacun des 3 logements.
+- Tarifs haute / basse saison par logement (le Taplink indique 85 € / 95 € la nuit : à confirmer, pour quel logement ?).
+- Liste des activités autour de Vieux-Habitants et temps de trajet.
+- Vidéo drone.
+
+## À demander plus tard (CGV et infos légales)
+- [ ] **Numéro d'enregistrement du meublé de tourisme** (déclaration en mairie) : à afficher sur le site si la commune l'exige.
+- [ ] Nom / raison sociale, statut, SIRET, adresse du loueur (mentions légales).
+- [ ] Conditions de location : acompte, caution, annulation, heures d'arrivée et de départ, taxe de séjour, animaux, nombre max de voyageurs.
+
+## Mise en ligne
+- Code sur GitHub (`Noro-nha/villa-la-kahina`), hébergement Cloudflare Pages (dossier de sortie = `public`, pas de commande de build).
+- **Nom de domaine `villalakahina.fr` : acheté en dernier, au moment de la mise en ligne, avec la cliente.**
+- Formulaire : à brancher (Formspree ou équivalent) sur villalakahina@gmail.com.
+
+## Planning
+Objectif : mise en ligne avant le 31 janvier 2027, sous réserve des retours de la cliente (le délai du devis est suspendu tant qu'un contenu ou une validation manque).
+Paiement : 435 € reçus (acompte 30 %) · 580 € à la validation de la maquette · 435 € à la livraison.
+
+## Coordonnées utilisées (reprises du Taplink)
+- Téléphone / WhatsApp : +590 690 50 40 93
+- E-mail : villalakahina@gmail.com
+- Facebook : https://www.facebook.com/100080759651188
+- Instagram : https://www.instagram.com/villalakahina_guadeloupe/
+- TikTok : https://www.tiktok.com/@villakahina.guadeloupe
+- Avis Google : https://g.page/r/CaHr19hg15byEBM/review
