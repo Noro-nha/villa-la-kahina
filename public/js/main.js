@@ -77,14 +77,34 @@
     } else if (hero.dataset.youtube) {
       const id = encodeURIComponent(hero.dataset.youtube);
       const f = document.createElement("iframe");
-      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&enablejsapi=1`;
+      const origin = location.origin.startsWith("http") ? `&origin=${encodeURIComponent(location.origin)}` : "";
+      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&loop=1&playlist=${id}&controls=0&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&enablejsapi=1${origin}`;
       f.title = "Vidéo de Vieux-Habitants";
       f.allow = "autoplay; encrypted-media";
+      /* YouTube exige l'adresse du site d'origine, sinon « Erreur 153 » */
+      f.referrerPolicy = "strict-origin-when-cross-origin";
       f.tabIndex = -1;
       f.setAttribute("aria-hidden", "true");
+      /* La vidéo ne s'affiche que lorsqu'elle joue vraiment : en cas d'erreur
+         (vidéo non intégrable, connexion, aperçu hors site), l'illustration reste. */
+      const onMessage = (e) => {
+        if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
+        let data;
+        try { data = JSON.parse(e.data); } catch { return; }
+        const state = data.event === "onStateChange" ? data.info : data.info?.playerState;
+        if (state === 1 && !f.classList.contains("ready")) {
+          f.classList.add("ready");
+          pauseBtn.hidden = false;
+        }
+        if (data.event === "onError") {
+          window.removeEventListener("message", onMessage);
+          f.remove();
+          pauseBtn.hidden = true;
+        }
+      };
+      window.addEventListener("message", onMessage);
       f.addEventListener("load", () => {
-        /* laisse le temps au lecteur de démarrer avant d'afficher, pour éviter l'écran noir */
-        setTimeout(() => { f.classList.add("ready"); pauseBtn.hidden = false; }, 1800);
+        f.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*");
       });
       media.append(f);
       control = (play) => f.contentWindow?.postMessage(JSON.stringify({
