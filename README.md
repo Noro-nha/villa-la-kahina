@@ -30,7 +30,7 @@ python3 -m http.server 8080 --directory public
 Bloc `.hero` de `index.html` :
 - en attendant la vidéo drone de la villa : `data-youtube="X_nxwcX1bg4"` (vidéo de Vieux-Habitants, chargée depuis youtube-nocookie.com, sans le son, en boucle) ;
 - une fois la vidéo de la cliente reçue : déposer le MP4 compressé (10 à 20 s, 1080p, ~3 à 6 Mo) dans `public/assets/video/`, retirer `data-youtube` et mettre `data-video="assets/video/villa-la-kahina.mp4"`.
-L'illustration de la côte s'affiche tant que la vidéo n'est pas prête, et reste seule si le visiteur a demandé à réduire les animations ou économise ses données. Un bouton permet de mettre la vidéo en pause.
+La photo de la véranda vue mer (`etage-veranda-vue-mer`) s'affiche tant que la vidéo n'est pas prête (chargement, aperçu hors site, vidéo bloquée), et reste seule si le visiteur a demandé à réduire les animations ou économise ses données. Un bouton permet de mettre la vidéo en pause.
 ⚠️ La vidéo YouTube appartient à son auteur : à remplacer dès que possible, et à mentionner dans la politique de confidentialité tant qu'elle est intégrée.
 
 ## Localisation : discrétion

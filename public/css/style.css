@@ -79,7 +79,8 @@ p { margin: 0 0 1em; }
 /* iframe YouTube : recadrée façon "cover" (16/9) */
 .hero-media iframe { width: max(100%, 177.78svh); height: max(100%, 56.25vw); inset: auto; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; opacity: 0; transition: opacity 1.2s; }
 .hero-media iframe.ready, .hero-media video { opacity: 1; }
-.hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42, 33, 24, .45) 0%, rgba(42, 33, 24, 0) 28%, rgba(42, 33, 24, 0) 45%, rgba(42, 33, 24, .72) 100%); }
+.hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(30, 26, 20, .62) 0%, rgba(30, 26, 20, .38) 45%, rgba(30, 26, 20, 0) 75%), linear-gradient(180deg, rgba(42, 33, 24, .5) 0%, rgba(42, 33, 24, 0) 28%, rgba(42, 33, 24, .1) 50%, rgba(42, 33, 24, .75) 100%); }
+@media (max-width: 720px) { .hero-shade { background: linear-gradient(180deg, rgba(30, 26, 20, .5) 0%, rgba(30, 26, 20, .35) 30%, rgba(30, 26, 20, .55) 60%, rgba(30, 26, 20, .8) 100%); } }
 .hero-inner { position: relative; padding-block: 140px clamp(56px, 9vh, 100px); }
 .hero h1 { max-width: 17ch; }
 .nowrap { white-space: nowrap; }
