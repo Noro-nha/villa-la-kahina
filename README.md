@@ -9,12 +9,17 @@ Polices hébergées dans `public/fonts/` (EB Garamond, Inter) : aucun appel à G
 ## Structure (arborescence du devis)
 Tout le site publié est dans `public/`.
 1. `index.html` : **Accueil** : vidéo d'ouverture, présentation, atouts, 3 logements, offre −15 %, avis, Vieux-Habitants, contact.
-2. `logements.html` : **Logements et tarifs** : page à onglets (Logement 1, Logement 2, Logement 3 = maison complète, Tarifs haute / basse saison + calendrier de disponibilités mis à jour à la main). *À faire.*
+2. `logements.html` : **Logements et tarifs** : page à onglets (Rez-de-jardin `#logement-1`, Étage `#logement-2`, Villa complète `#maison`, Tarifs et disponibilités `#tarifs`). Chaque onglet : galerie défilante (clic = photo en grand), description, équipements, bouton vers le formulaire.
 3. `activites.html` : **Activités autour de Vieux-Habitants**. *À faire.*
 4. `contact.html` : **Contact** : formulaire de demande de réservation (sans paiement en ligne), WhatsApp, Facebook, Instagram. *À faire.*
 - Pages légales : `mentions-legales.html`, `confidentialite.html`, `cgv.html` (conditions de location). *À faire.*
 
 Réservation sur le modèle de havredefaup.fr : calendrier de disponibilités par logement + formulaire de demande (dates, voyageurs, coordonnées), confirmation par Audrey sous 24 à 48 h. Pas de paiement en ligne ni de synchronisation Airbnb (hors devis).
+
+## Mettre à jour les disponibilités
+Fichier `public/js/disponibilites.js`, à modifier à la main (aucune synchronisation Airbnb, hors devis) : une ligne `{ du: "2027-03-01", au: "2027-03-08" }` par réservation (jour d'arrivée → jour de départ).
+La villa complète s'affiche indisponible dès qu'un des deux appartements est réservé. ⚠️ Les dates actuelles sont des **exemples** : à vider avant la mise en ligne.
+Penser à lancer la mise à jour du numéro de version (`?v=`) des fichiers JS après modification.
 
 ## Aperçu local
 ```
@@ -45,7 +50,7 @@ Logo : `assets/logo-or.webp` (sur fond clair) et `assets/logo-ivoire.webp` (sur 
 41 photos sélectionnées dans `public/assets/photos/`, en WebP, chacune en deux tailles (`nom.webp` jusqu'à 1600 px, `nom-800.webp` pour mobile, via `srcset`).
 Préfixes : `villa-` (extérieurs), `rdc-` (rez-de-jardin), `etage-` (étage).
 - Les photos du **rez-de-jardin** viennent des PDF « Gîtes de France », qui ne contiennent que du 750 px : exportées en 1000 px max, un peu douces en grand. **Demander les originaux HD** (photographe Gîtes de France).
-- Les photos du dossier « PHOTO VK2 GITE DE FRANCE 2026 » portent le filigrane « © Gîtes de France - Guadeloupe » : **non utilisées**. Vérifier avec Audrey qu'elle a le droit d'utiliser les photos Gîtes de France sur son propre site (le devis prévoit qu'elle garantit les droits).
+- Photos **Gîtes de France Guadeloupe** (dossier « PHOTO VK2 GITE DE FRANCE 2026 » et PDF du rez-de-jardin) : utilisation validée par la cliente (photos prises pour la location), **avec crédit**. Mettre `data-credit="gdf"` sur la `<figure>` : la mention « © Gîtes de France Guadeloupe » s'ajoute automatiquement. Crédit général aussi en pied de page et à reprendre dans les mentions légales.
 - La vidéo reçue (story Instagram d'une voyageuse, verticale, de nuit) n'est pas utilisable en ouverture : on garde la vidéo de Vieux-Habitants en attendant la vidéo drone.
 
 ## Contenus à compléter

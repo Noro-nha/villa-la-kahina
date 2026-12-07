@@ -99,5 +99,158 @@
     });
   }
 
+
+  /* Crédit photo automatique : <figure data-credit="gdf"> */
+  document.querySelectorAll('figure[data-credit="gdf"]').forEach((f) => {
+    const c = document.createElement("figcaption");
+    c.textContent = "© Gîtes de France Guadeloupe";
+    f.append(c);
+  });
+
+  /* Onglets des logements (avec adresse #logement-1, #logement-2, #maison, #tarifs) */
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const showTab = (id, focus) => {
+    const tab = tabs.find((t) => t.getAttribute("aria-controls") === id);
+    if (!tab) return false;
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) tab.focus();
+    tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+    return true;
+  };
+  if (tabs.length) {
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => {
+        const id = t.getAttribute("aria-controls");
+        showTab(id);
+        history.replaceState(null, "", "#" + id);
+      });
+      t.addEventListener("keydown", (e) => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        const next = tabs[(i + d + tabs.length) % tabs.length];
+        showTab(next.getAttribute("aria-controls"), true);
+        history.replaceState(null, "", "#" + next.getAttribute("aria-controls"));
+      });
+    });
+    const fromHash = () => {
+      if (showTab(location.hash.slice(1))) {
+        document.querySelector(".tabs-bar")?.scrollIntoView({ behavior: "auto" });
+      }
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+  }
+
+  /* Galeries : défilement, compteur et visionneuse */
+  const lb = document.getElementById("lightbox");
+  let lbList = [], lbIndex = 0;
+  const lbShow = (i) => {
+    lbIndex = (i + lbList.length) % lbList.length;
+    const fig = lbList[lbIndex];
+    const img = fig.querySelector("img");
+    lb.querySelector("img").src = img.currentSrc || img.src;
+    lb.querySelector("img").alt = img.alt;
+    lb.querySelector("figcaption").textContent = fig.querySelector("figcaption")?.textContent || "";
+    lb.querySelector("figcaption").hidden = !fig.querySelector("figcaption");
+  };
+  if (lb) {
+    lb.querySelector(".lb-close").addEventListener("click", () => lb.close());
+    lb.querySelector(".lb-prev").addEventListener("click", () => lbShow(lbIndex - 1));
+    lb.querySelector(".lb-next").addEventListener("click", () => lbShow(lbIndex + 1));
+    lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
+    lb.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") lbShow(lbIndex + 1);
+      if (e.key === "ArrowLeft") lbShow(lbIndex - 1);
+    });
+  }
+  document.querySelectorAll("[data-gallery]").forEach((g) => {
+    const track = g.querySelector(".gallery-track");
+    const figs = [...track.querySelectorAll("figure")];
+    const count = g.querySelector(".gallery-count");
+    const current = () => Math.round(track.scrollLeft / ((figs[0]?.offsetWidth || 1) + 14));
+    const update = () => { count.textContent = `${Math.min(current() + 1, figs.length)} / ${figs.length}`; };
+    const go = (d) => figs[Math.max(0, Math.min(figs.length - 1, current() + d))]
+      ?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest", inline: "start" });
+    g.querySelectorAll("[data-dir]").forEach((b) => b.addEventListener("click", () => go(Number(b.dataset.dir))));
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    });
+    track.addEventListener("scroll", update, { passive: true });
+    update();
+    figs.forEach((f, i) => f.addEventListener("click", () => {
+      if (!lb?.showModal) return;
+      lbList = figs; lbShow(i); lb.showModal();
+    }));
+  });
+
+  /* Calendrier de disponibilités (données : js/disponibilites.js) */
+  const cal = document.getElementById("calendar");
+  if (cal && window.DISPONIBILITES) {
+    const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+    const pad = (n) => String(n).padStart(2, "0");
+    const key = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+    const nights = (list) => {
+      const set = new Set();
+      (list || []).forEach(({ du, au }) => {
+        for (let d = parse(du); d < parse(au); d.setDate(d.getDate() + 1)) set.add(key(d));
+      });
+      return set;
+    };
+    const D = window.DISPONIBILITES;
+    const busyOf = (id) => {
+      if (id !== "villa") return new Set([...nights(D[id]?.reserve), ...nights(D.villa?.reserve)]);
+      return new Set([...nights(D.rdc?.reserve), ...nights(D.etage?.reserve), ...nights(D.villa?.reserve)]);
+    };
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    let view = new Date(today.getFullYear(), today.getMonth(), 1);
+    let stay = "rdc";
+
+    const month = (first, busy) => {
+      const days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+      const offset = (first.getDay() + 6) % 7;
+      let cells = ["L", "M", "M", "J", "V", "S", "D"].map((d) => `<span class="dow" aria-hidden="true">${d}</span>`).join("");
+      cells += "<span></span>".repeat(offset);
+      for (let n = 1; n <= days; n++) {
+        const d = new Date(first.getFullYear(), first.getMonth(), n);
+        const past = d < today, isBusy = busy.has(key(d));
+        const cls = ["d", past ? "past" : isBusy ? "busy" : "", key(d) === key(today) ? "today" : ""].join(" ").trim();
+        const label = `${n} ${MOIS[d.getMonth()]}${past ? "" : isBusy ? ", réservé" : ", disponible"}`;
+        cells += `<span class="${cls}" aria-label="${label}">${n}</span>`;
+      }
+      return `<div class="cal-month"><h4>${MOIS[first.getMonth()]} ${first.getFullYear()}</h4><div class="cal-grid">${cells}</div></div>`;
+    };
+    const render = () => {
+      const busy = busyOf(stay);
+      const second = new Date(view.getFullYear(), view.getMonth() + 1, 1);
+      const atStart = view <= new Date(today.getFullYear(), today.getMonth(), 1);
+      cal.innerHTML = `
+        <div class="cal-head"><h3>${D[stay]?.nom || ""}</h3><div>
+          <button type="button" class="round" data-m="-1" aria-label="Mois précédent" ${atStart ? "disabled" : ""}>‹</button>
+          <button type="button" class="round" data-m="1" aria-label="Mois suivant">›</button></div></div>
+        <div class="cal-months">${month(view, busy)}${month(second, busy)}</div>
+        <div class="cal-legend"><span><i style="background:#e6f0ec"></i>Disponible</span><span><i style="background:#f0e4e1"></i>Réservé</span></div>`;
+      cal.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => {
+        view = new Date(view.getFullYear(), view.getMonth() + Number(b.dataset.m), 1);
+        render();
+      }));
+      const cta = document.getElementById("calCta");
+      if (cta) cta.href = `contact.html?logement=${stay}`;
+    };
+    document.querySelectorAll("[data-cal]").forEach((b) => b.addEventListener("click", () => {
+      stay = b.dataset.cal;
+      document.querySelectorAll("[data-cal]").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+      render();
+    }));
+    render();
+  }
+
   root.classList.remove("no-js");
 }
