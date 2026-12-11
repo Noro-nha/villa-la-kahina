@@ -421,3 +421,4 @@ figure img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--
 @media (max-width: 640px) { .legal dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } .legal dd { margin-bottom: 10px; } }
 .actions-404 { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 body.page:has(.actions-404) .page-head { min-height: 70vh; display: flex; align-items: center; }
+.rates th small { display: block; font-size: 13px; font-weight: 400; color: var(--brun-soft); }

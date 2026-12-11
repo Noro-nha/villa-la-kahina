@@ -60,7 +60,8 @@ Les photos attendues sont des blocs `.ph` qui affichent le nom de fichier attend
 - Logo en haute définition (SVG, PDF ou PNG transparent, fichier source du graphiste).
 - Photos HD du rez-de-jardin (originaux du shooting Gîtes de France) et une ou deux photos de Vieux-Habitants (plage de l'Étang, bourg).
 - Nom, capacité et nombre de chambres de chaque appartement (noms provisoires : « rez-de-jardin » et « étage »).
-- Tarifs haute / basse saison par logement (le Taplink indique 85 € / 95 € la nuit : à confirmer, pour quel logement ?).
+- Tarifs reçus (WhatsApp, 09/12/2026) : VK1 = rez-de-jardin avec spa, 130 € basse saison / 160 € haute saison ; VK2 = étage (spa gonflable), 120 € / 140 €. Reste : tarif de la villa complète et dates des saisons.
+- Nouveau spa au rez-de-jardin (photo `rdc-spa`, téléphone) : demander les autres photos en pleine qualité.
 - Liste des activités autour de Vieux-Habitants et temps de trajet.
 - Vidéo drone.
 
