@@ -12,7 +12,8 @@ Tout le site publié est dans `public/`.
 2. `logements.html` : **Logements et tarifs** : page à onglets (Rez-de-jardin `#logement-1`, Étage `#logement-2`, Villa complète `#maison`, Tarifs et disponibilités `#tarifs`). Chaque onglet : galerie défilante (clic = photo en grand), description, équipements, bouton vers le formulaire.
 3. `activites.html` : **Autour de Vieux-Habitants** : 3 plages (photos à fournir), idées de sorties, carnet d'adresses pratiques (courses, boulangeries, santé, sécurité, transports : adresses publiques, horaires, téléphones, temps de trajet, repris du livret avec l'accord de la cliente) et numéros d'urgence. Seule l'adresse de la villa reste privée.
 4. `contact.html` : **Contact** : formulaire de demande de réservation (logement pré-sélectionné via `?logement=rdc|etage|villa`, dates, voyageurs, calcul des nuits), bouton « Envoyer par WhatsApp » qui pré-remplit le message, coordonnées et réseaux.
-- Pages légales : `mentions-legales.html`, `confidentialite.html`, `cgv.html` (conditions de location). *À faire.*
+- Pages légales : `mentions-legales.html`, `confidentialite.html`, `cgv.html` (conditions de location). Rédigées, avec les informations à obtenir de la cliente surlignées en jaune (`.todo`). Elles sont générées depuis le gabarit de `contact.html` : en cas de changement d'en-tête ou de pied de page, les reporter aussi dans ces pages.
+- `404.html` (page introuvable, chemins absolus car servie depuis n'importe quelle adresse), `robots.txt`, `sitemap.xml`.
 
 Réservation sur le modèle de havredefaup.fr : calendrier de disponibilités par logement + formulaire de demande (dates, voyageurs, coordonnées), confirmation par Audrey sous 24 à 48 h. Pas de paiement en ligne ni de synchronisation Airbnb (hors devis).
 
@@ -69,6 +70,8 @@ Les photos attendues sont des blocs `.ph` qui affichent le nom de fichier attend
 - [ ] Conditions de location : acompte, caution, annulation, heures d'arrivée et de départ, taxe de séjour, animaux, nombre max de voyageurs.
 
 ## Mise en ligne
+- Avant la mise en ligne : plus aucun surlignage jaune sur le site (`grep -l 'class="todo"' public/*.html`).
+- ⚠️ La vidéo YouTube se charge sans demander l'accord du visiteur : tolérable le temps de la maquette, mais la CNIL demande un consentement pour les contenus tiers qui déposent des traceurs. La solution propre est la vidéo de la villa hébergée sur le site (`data-video`) : à obtenir avant la mise en ligne si possible.
 - Code sur GitHub (`Noro-nha/villa-la-kahina`), hébergement Cloudflare Pages (dossier de sortie = `public`, pas de commande de build).
 - **Nom de domaine `villalakahina.fr` : acheté en dernier, au moment de la mise en ligne, avec la cliente.**
 - Formulaire : créer un formulaire **Formspree** avec villalakahina@gmail.com, puis remplacer `XXXXXXXX` dans l'attribut `action` de `contact.html`. Tant que ce n'est pas fait, le bouton d'envoi affiche un message et renvoie vers WhatsApp.
