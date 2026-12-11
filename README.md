@@ -68,7 +68,7 @@ Les photos attendues sont des blocs `.ph` qui affichent le nom de fichier attend
 ## À demander plus tard (CGV et infos légales)
 - [ ] **Numéro d'enregistrement du meublé de tourisme** (déclaration en mairie) : à afficher sur le site si la commune l'exige.
 - [ ] Nom / raison sociale, statut, adresse du loueur (mentions légales). SIRET connu : 981 159 627 00018, APE 5520Z (vu sur le livret).
-- [ ] Conditions de location : acompte, caution, annulation, heures d'arrivée et de départ, taxe de séjour, animaux, nombre max de voyageurs.
+- Conditions de location : `cgv.html` est volontairement une version courte (réservation, arrivée et départ, ménage, règles de la maison, reprises du livret). Acompte, caution et annulation relèvent du contrat de location géré par la cliente : hors du site.
 
 ## Mise en ligne
 - Avant la mise en ligne : plus aucun surlignage jaune sur le site (`grep -l 'class="todo"' public/*.html`).
